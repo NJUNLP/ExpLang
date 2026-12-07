@@ -1,0 +1,59 @@
+# Install list for the Ascend 910 reproduction.
+#
+# This file is a convenience list, not a byte-for-byte frozen environment.
+# The exact `pip freeze` used for the paper runs is in `environment.txt`
+# (241 entries, including 28 entries that point at local wheels of the machine
+# that produced it -- those cannot be installed elsewhere; treat that file as a
+# record, not as `pip install -r` input).
+#
+# Prerequisites not installable by pip:
+#   - Ascend driver 25.5.2, CANN 9.1.0-beta.3 (aarch64)
+#   - Python 3.11.6
+#   - the CANN environment variables (ASCEND_HOME_PATH, LD_LIBRARY_PATH, ...)
+#
+# In the original environment `math-verify`, `lingua-language-detector`,
+# `latex2sympy2_extended`, `jsonlines` and `langdetect` were side-loaded into
+# $EXP/pylibs with `pip install --no-deps --target`; the drivers add that
+# directory to PYTHONPATH. Installing them normally (as listed below) also works.
+#
+# vLLM / verl / vLLM-Ascend are editable checkouts of the commits below. The
+# verl checkout used for the paper runs also carries local patches; apply
+# `patches/verl-0.9.0-local.patch` on top of the pinned commit before training.
+
+torch==2.10.0
+torch_npu==2.10.0.post4
+ray==2.58.0
+transformers==5.5.4
+datasets==5.0.1
+tokenizers==0.22.2
+numpy==1.26.4
+pyarrow==24.0.0
+accelerate==1.14.0
+peft==0.20.0
+pandas==3.0.5
+tqdm==4.70.0
+sympy==1.14.0
+math-verify==0.9.0
+lingua-language-detector==2.1.1
+latex2sympy2_extended==1.11.0
+jsonlines==4.0.0
+langdetect==1.0.9
+# used by scripts/wd5.sh to dump stacks when a training step stalls
+py-spy==0.4.2
+
+# vLLM / vLLM-Ascend were installed editable from these source commits.
+# PyPI wheels are CUDA builds; on Ascend you need the source checkouts.
+#
+# verl is deliberately NOT installed here: the paper runs used the pinned commit
+# *plus* the local patches, so README "Environment" clones it, applies
+# patches/verl-0.9.0-local.patch and then `pip install -e`s the patched tree.
+# Installing it from git here would silently give you an unpatched verl.
+# -e git+https://github.com/verl-project/verl.git@483b8a009ba3a97563edee3a19887e4862b8094a#egg=verl
+-e git+https://github.com/vllm-project/vllm.git@0fc695fc6d1d82e9a5ac6835ac8e4e1c83703665#egg=vllm
+-e git+https://github.com/vllm-project/vllm-ascend.git@93e5d5e339fd4385fd0cb5abb434ad8bf5626ae6#egg=vllm_ascend
+
+# triton / triton_ascend are not pinned here: torch_npu pulls them in transitively
+# (the exact versions of the paper machine are recorded in environment.txt).
+
+# Optional: only needed by plot/*.py; not part of the recorded training environment.
+# matplotlib==3.10.8

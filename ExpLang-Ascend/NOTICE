@@ -1,0 +1,42 @@
+NOTICE
+======
+
+This repository is the Ascend 910 adaptation of the code for
+
+  ExpLang: Improved Exploration and Exploitation in LLM Reasoning with
+  On-Policy Thinking Language Selection  (Gao et al., NeurIPS 2026 submission)
+
+It is a fork of the authors' repository at
+`https://github.com/NJUNLP/ExpLang` (upstream commit `117d4c1`; the paper cites
+`https://github.com/RiverGao/ExpLang`). Files that were not modified by the
+adaptation are reproduced as they are in that commit.
+
+Licensing
+---------
+
+The upstream repository does not ship a licence file, and this fork does not add
+one: no licence is granted here beyond what the copyright holders allow. If you
+plan to redistribute this code publicly, get the authors' permission first and
+add a proper `LICENSE` file.
+
+Third-party content
+-------------------
+
+* `assets/Times New Roman.ttf` in the upstream repository is a commercial
+  Monotype/Microsoft font. It is **not** included here; `plot/*.py` fall back to
+  a generic serif face. If you restore it (see `plot/README.md`), you are
+  responsible for the font licence.
+* `patches/verl-0.9.0-local.patch` is a diff against verl
+  (`verl-project/verl`, Apache-2.0) and is included only so that the exact
+  training code can be reconstructed. It grants no additional rights in verl;
+  follow the upstream licence if you redistribute it.
+* Model weights, training data and evaluation sets are not part of this
+  repository. Their terms follow the sources listed in `README.md` (HuggingFace
+  model/dataset pages, MATH-500, AIME-2025, OlymMATH).
+
+Local patches
+-------------
+
+`patches/verl-0.9.0-local.patch` records the modifications that were present in
+the verl checkout used for the paper runs. See `README.md` (Environment) before
+reproducing.
